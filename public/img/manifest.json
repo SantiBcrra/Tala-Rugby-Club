@@ -1,0 +1,186 @@
+{
+  "aereo": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920
+    ]
+  },
+  "copa-noche-2": {
+    "width": 4096,
+    "height": 2730,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ]
+  },
+  "copa-noche": {
+    "width": 4096,
+    "height": 2730,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ]
+  },
+  "copa-plantel-2": {
+    "width": 4096,
+    "height": 2730,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ]
+  },
+  "copa-plantel": {
+    "width": 4096,
+    "height": 2730,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ]
+  },
+  "festejo-tribuna": {
+    "width": 2560,
+    "height": 1440,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ]
+  },
+  "hinchada": {
+    "width": 1080,
+    "height": 608,
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "hockey-1": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ]
+  },
+  "hockey-abrazo": {
+    "width": 3853,
+    "height": 2568,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ]
+  },
+  "hockey-equipo": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ]
+  },
+  "hockey-festejo-2": {
+    "width": 4096,
+    "height": 2730,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ]
+  },
+  "hockey-festejo-3": {
+    "width": 4096,
+    "height": 2730,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ]
+  },
+  "hockey-festejo": {
+    "width": 4096,
+    "height": 2730,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ]
+  },
+  "hockey-ronda": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ]
+  },
+  "rugby-equipo": {
+    "width": 4096,
+    "height": 3072,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ]
+  },
+  "rugby-hombros": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ]
+  },
+  "rugby-retrato": {
+    "width": 1366,
+    "height": 2048,
+    "widths": [
+      480,
+      800,
+      1200,
+      1366
+    ]
+  }
+}

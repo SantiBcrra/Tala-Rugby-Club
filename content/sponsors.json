@@ -1,0 +1,170 @@
+[
+  {
+    "key": "gs-bio",
+    "name": "GS Bio",
+    "w": 298,
+    "h": 120
+  },
+  {
+    "key": "supervielle",
+    "name": "Supervielle",
+    "w": 460,
+    "h": 49
+  },
+  {
+    "key": "contigiani",
+    "name": "Contigiani",
+    "w": 245,
+    "h": 120
+  },
+  {
+    "key": "pol",
+    "name": "POL Ingeniería Ambiental",
+    "w": 258,
+    "h": 120
+  },
+  {
+    "key": "quince",
+    "name": "Quince",
+    "w": 460,
+    "h": 85
+  },
+  {
+    "key": "siglo-21",
+    "name": "Universidad Siglo 21",
+    "w": 348,
+    "h": 120
+  },
+  {
+    "key": "coca-cola",
+    "name": "Coca-Cola",
+    "w": 370,
+    "h": 120
+  },
+  {
+    "key": "imperial",
+    "name": "Imperial",
+    "w": 258,
+    "h": 120
+  },
+  {
+    "key": "fernet-branca",
+    "name": "Fernet Branca",
+    "w": 460,
+    "h": 87
+  },
+  {
+    "key": "batcom",
+    "name": "Batcom Technology",
+    "w": 293,
+    "h": 120
+  },
+  {
+    "key": "across",
+    "name": "Across Sport Nutrition",
+    "w": 336,
+    "h": 120
+  },
+  {
+    "key": "aseoverde",
+    "name": "Aseoverde",
+    "w": 368,
+    "h": 120
+  },
+  {
+    "key": "bioflow",
+    "name": "Bioflow",
+    "w": 460,
+    "h": 63
+  },
+  {
+    "key": "briskbox",
+    "name": "Briskbox",
+    "w": 460,
+    "h": 96
+  },
+  {
+    "key": "ceronte",
+    "name": "Ceronte",
+    "w": 460,
+    "h": 90
+  },
+  {
+    "key": "chammas",
+    "name": "Chammas",
+    "w": 135,
+    "h": 120
+  },
+  {
+    "key": "containex",
+    "name": "Containex",
+    "w": 158,
+    "h": 120
+  },
+  {
+    "key": "forestal-san-miguel",
+    "name": "Forestal San Miguel",
+    "w": 451,
+    "h": 120
+  },
+  {
+    "key": "grupo-ltn",
+    "name": "Grupo LTN",
+    "w": 388,
+    "h": 120
+  },
+  {
+    "key": "gulambre",
+    "name": "Gulambre",
+    "w": 460,
+    "h": 91
+  },
+  {
+    "key": "iemco",
+    "name": "IEMCO",
+    "w": 460,
+    "h": 112
+  },
+  {
+    "key": "myz",
+    "name": "MYZ Seguridad",
+    "w": 378,
+    "h": 120
+  },
+  {
+    "key": "neumaticos-pons",
+    "name": "Neumáticos Pons",
+    "w": 281,
+    "h": 120
+  },
+  {
+    "key": "onnis",
+    "name": "Onnis",
+    "w": 150,
+    "h": 120
+  },
+  {
+    "key": "pallas",
+    "name": "Pallás Perimetrales",
+    "w": 373,
+    "h": 120
+  },
+  {
+    "key": "testmatch",
+    "name": "Testmatch",
+    "w": 301,
+    "h": 120
+  },
+  {
+    "key": "tomaselli-oxea",
+    "name": "Tomaselli · Oxea",
+    "w": 296,
+    "h": 120
+  },
+  {
+    "key": "valls-garden",
+    "name": "Valls Garden",
+    "w": 252,
+    "h": 120
+  }
+]

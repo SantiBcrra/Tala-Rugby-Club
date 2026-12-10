@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<!--@head-->
+<title>Contacto · Tala Rugby Club</title>
+<meta name="description" content="Escribile a Tala Rugby Club o vení a Villa Warcalde: Secretaría de la Sede Central (Av. Eguía Zanón 9383) y de Talita (Av. Los Álamos), teléfonos y horarios.">
+<link rel="canonical" href="{{SITE}}/contacto.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contacto · Tala Rugby Club">
+<meta property="og:description" content="Secretaría, teléfonos, horarios y cómo llegar al Tala.">
+<meta property="og:url" content="{{SITE}}/contacto.html">
+<meta property="og:image" content="{{SITE}}/og.jpg">
+</head>
+<body data-page="contacto">
+<!--@header:contacto-->
+<main id="main">
+  <header class="phero phero--short t-ink">
+    <div class="phero__bg" data-phero-bg><img data-pic="festejo-tribuna" alt="" sizes="100vw" loading="eager" fetchpriority="high" style="object-position: 50% 30%"></div>
+    <div class="wrap phero__in">
+      <nav class="crumbs" aria-label="Ruta" data-fade><a href="/">Inicio</a><span aria-hidden="true">/</span><span>Contacto</span></nav>
+      <h1 class="phero__title" data-chars>Contacto</h1>
+      <p class="phero__lead" data-fade>Escribinos o vení a Villa Warcalde. Te esperamos en el club.</p>
+    </div>
+    <div class="hoops hoops--edge" aria-hidden="true"></div>
+  </header>
+
+  <section class="contact t-hueso" aria-label="Formas de contacto">
+    <div class="wrap">
+      <ul class="ccards" data-stagger>
+        <li class="ccard ccard--oro">
+          <span class="ccard__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span>
+          <h2 class="ccard__t">Sede Central</h2>
+          <p>Av. Eguía Zanón 9383, Villa Warcalde. Secretaría: {{HORARIO_CENTRAL}}.</p>
+          <a class="ccard__link" href="tel:{{TEL_CENTRAL}}">Llamar al {{TEL_CENTRAL_TXT}} <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg></a>
+        </li>
+        <li class="ccard">
+          <span class="ccard__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span>
+          <h2 class="ccard__t">Talita</h2>
+          <p>Av. Los Álamos, Villa Warcalde. El anexo de infantiles y juveniles. Secretaría: {{HORARIO_TALITA}}.</p>
+          <a class="ccard__link" href="tel:{{TEL_TALITA}}">Llamar al {{TEL_TALITA_TXT}} <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg></a>
+        </li>
+        <li class="ccard ccard--ink">
+          <span class="ccard__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg></span>
+          <h2 class="ccard__t">Instagram</h2>
+          <p>Mensajes directos, resultados de cada fin de semana y las fotos de cada fecha.</p>
+          <a class="ccard__link" href="{{IG_DM}}" target="_blank" rel="noopener">Escribir a @{{IG_USER}} <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg></a>
+        </li>
+      </ul>
+
+      <div class="contact__grid">
+        <div class="contact__intro">
+          <p class="eyebrow" data-fade>Mensaje</p>
+          <h2 class="h2" data-lines>Contanos qué buscás</h2>
+          <p class="lead" data-fade>Completá tus datos y armamos el mensaje para que lo mandes al club.</p>
+          <ul class="checks" data-stagger>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg>Si es para un chico o chica, poné su edad o año de nacimiento.</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg>Para jugar, asociarte, consultar tu cuota o acompañar al club con tu empresa.</li>
+          </ul>
+        </div>
+        <form class="form" data-contact-form novalidate>
+          <div class="form__row">
+            <div class="field">
+              <label for="f-name">Nombre y apellido</label>
+              <input id="f-name" name="nombre" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field__err" id="f-name-err" hidden>Escribí tu nombre para que sepamos con quién hablamos.</p>
+            </div>
+            <div class="field">
+              <label for="f-tel">Teléfono / WhatsApp</label>
+              <input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="351 412-3456" required aria-describedby="f-tel-err">
+              <p class="field__err" id="f-tel-err" hidden>Ingresá un teléfono con característica (mínimo 8 números).</p>
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="f-motivo">¿Sobre qué es tu consulta?</label>
+              <div class="select">
+                <select id="f-motivo" name="motivo" required aria-describedby="f-motivo-err">
+                  <option value="">Elegí una opción</option>
+                  <!--@motivos-->
+                </select>
+              </div>
+              <p class="field__err" id="f-motivo-err" hidden>Elegí un motivo así tu mensaje llega a la persona indicada.</p>
+            </div>
+            <div class="field">
+              <label for="f-edad">Edad o año de nacimiento <span class="field__opt">(opcional)</span></label>
+              <input id="f-edad" name="edad" type="text" inputmode="numeric" autocomplete="off" aria-describedby="f-edad-help">
+              <p class="field__help" id="f-edad-help">Nos ayuda a decirte en qué categoría entrás.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-msg">Mensaje <span class="field__opt">(opcional)</span></label>
+            <textarea id="f-msg" name="mensaje" rows="4" maxlength="1500"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="f-web">No completar</label><input id="f-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+          <button class="btn btn--oro btn--block" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-send"/></svg><span>Enviar consulta</span></button>
+          <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+          <div class="form__copy" data-form-copy hidden>
+            <label class="field__help" for="f-copy">Tu mensaje (por si necesitás copiarlo de nuevo):</label>
+            <textarea id="f-copy" readonly></textarea>
+            <div class="event__btns">
+              <button type="button" class="btn btn--ink btn--sm" data-copy-msg><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"/></svg><span>Copiar mensaje</span></button>
+              <a class="btn btn--line btn--sm" href="{{IG_DM}}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ig"/></svg><span>Abrir Instagram</span></a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="map t-ink" id="mapa" aria-labelledby="map-t">
+    <div class="map__frame">
+      <iframe title="Mapa de Google con la ubicación de Tala Rugby Club en Av. Eguía Zanón 9383, Villa Warcalde, Córdoba" src="{{MAP_EMBED}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <div class="wrap map__card-wrap">
+      <div class="map__card">
+        <p class="eyebrow">Cómo llegar</p>
+        <h2 class="h3" id="map-t">Av. Eguía Zanón 9383</h2>
+        <p>Sede Central · Villa Warcalde, Córdoba, Argentina.<br>Talita, el anexo de infantiles y juveniles, está sobre Av. Los Álamos, también en Villa Warcalde.</p>
+        <div class="map__btns">
+          <a class="btn btn--oro btn--sm" href="{{ROUTE}}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-route"/></svg><span>Ruta a la Sede</span></a>
+          <a class="btn btn--line btn--sm" href="{{ROUTE_TALITA}}" target="_blank" rel="noopener"><span>Ruta a Talita</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!--@footer-->
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

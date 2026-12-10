@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+.claude
+.data
+# video original (pesado); el sitio usa public/video/
+brand-src/video-tala-home.mp4
