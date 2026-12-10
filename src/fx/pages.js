@@ -1,19 +1,82 @@
-// Componentes que funcionan con o sin animaciones: formulario de contacto, visor de fotos,
-// subnavegación de Deportes y línea de tiempo del club.
+// Componentes que funcionan con o sin animaciones: preguntas frecuentes, filtro del blog, formulario de contacto,
+// métricas, aviso del panel, compartir, visor de fotos, subnavegación de Deportes y línea de tiempo del club.
 import gsap from 'gsap';
+import { Flip } from 'gsap/Flip';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SITE, IG_DM, MOTIVOS } from '../../content/site.mjs';
 
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
+/* ---------- Preguntas frecuentes: acordeón + filtro por tema ---------- */
+export function initFaq() {
+  $$('[data-faq]').forEach((acc) => {
+    acc.addEventListener('click', (e) => {
+      const btn = e.target.closest('.acc__btn');
+      if (!btn) return;
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      document.getElementById(btn.getAttribute('aria-controls'))?.classList.toggle('is-open', !open);
+      setTimeout(() => ScrollTrigger.refresh(), 500);
+    });
+  });
+  const filters = $$('[data-faq-filter]');
+  const status = $('[data-faq-status]');
+  filters.forEach((b) => b.addEventListener('click', () => {
+    const key = b.dataset.faqFilter;
+    filters.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    let n = 0;
+    $$('.acc__item').forEach((it) => {
+      const show = key === 'all' || it.dataset.faqGroup === key;
+      it.classList.toggle('is-hidden', !show);
+      if (show) n++;
+    });
+    if (status) status.textContent = `${n} ${n === 1 ? 'pregunta' : 'preguntas'}`;
+    ScrollTrigger.refresh();
+  }));
+}
+
+/* ---------- Blog: filtro por categoría con Flip ---------- */
+export function initBlogFilter({ reduce }) {
+  const grid = $('[data-blog-grid]');
+  if (!grid) return;
+  const chips = $$('[data-filter]');
+  const status = $('[data-filter-status]');
+  chips.forEach((c) => c.addEventListener('click', () => {
+    const key = c.dataset.filter;
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    const cards = $$('.pcard', grid);
+    const state = reduce ? null : Flip.getState(cards);
+    let n = 0;
+    cards.forEach((card) => {
+      const show = key === 'all' || card.dataset.cat === key;
+      card.classList.toggle('is-hidden', !show);
+      if (show) n++;
+    });
+    if (status) status.textContent = `${n} ${n === 1 ? 'nota' : 'notas'}`;
+    if (state) {
+      Flip.from(state, {
+        duration: .6, ease: 'expo.out', absolute: true, scale: true,
+        onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: .94 }, { opacity: 1, scale: 1, duration: .5 }),
+        onLeave: (els) => gsap.to(els, { opacity: 0, scale: .94, duration: .3 }),
+        onComplete: () => ScrollTrigger.refresh(),
+      });
+    } else ScrollTrigger.refresh();
+  }));
+}
+
 /* ---------- Contacto ----------
-   Se arma el mensaje con los datos del formulario y, si el club cargó un WhatsApp (content/site.mjs → SITE.whatsapp),
-   se abre el chat con el mensaje listo; si no, se copia y se abre el chat de Instagram del club. */
+   Con el servidor del club: el contacto se guarda en el panel (y llega por email si está configurado).
+   Sin servidor (sitio publicado como archivos estáticos) o si falla: se arma el mensaje y, si el club cargó un WhatsApp
+   (content/site.mjs → SITE.whatsapp), se abre el chat con el mensaje listo; si no, se copia y se abre el chat de Instagram. */
 const escHtml = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export function initContactForm() {
   const form = $('[data-contact-form]');
   if (!form) return;
+  // El servidor completa data-wa y data-igdm con lo que se cargó en el panel (Redes sociales); sin servidor, valen los de content/site.mjs.
+  const WA = (form.dataset.wa ?? SITE.whatsapp ?? '').replace(/\D/g, '');
+  const DM = form.dataset.igdm || IG_DM;
   const status = $('[data-form-status]', form);
   const copyBox = $('[data-form-copy]', form);
   const submit = $('button[type="submit"]', form);
@@ -65,8 +128,35 @@ export function initContactForm() {
     const d = Object.fromEntries(new FormData(form));
     const text = compose(d);
     const first = escHtml(d.nombre.trim().split(' ')[0]);
-    if (SITE.whatsapp) {
-      const url = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+    submit.disabled = true;
+    status.textContent = 'Enviando…';
+
+    // 1) con servidor: queda guardado en el panel
+    try {
+      const res = await fetch('/api/contacto', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
+      const body = await res.json().catch(() => null);
+      if (res.status === 422 && body?.errores) {
+        body.errores.filter((f) => rules[f]).forEach((f) => setError(f, true));
+        form.elements[body.errores[0]]?.focus();
+        status.textContent = 'Revisá los campos marcados.';
+        submit.disabled = false;
+        return;
+      }
+      if (res.status === 429) { status.textContent = body?.error || 'Demasiados envíos. Esperá unos minutos.'; submit.disabled = false; return; }
+      if (res.ok && body?.ok) {
+        track('contacto_enviado', d.motivo);
+        form.reset();
+        copyBox.hidden = true;
+        const urgent = WA ? `https://wa.me/${WA}?text=${encodeURIComponent(text)}` : DM;
+        status.innerHTML = `<strong>¡Gracias, ${first}!</strong> Recibimos tu consulta: te escribimos a la brevedad al teléfono que dejaste. <a href="${urgent}" target="_blank" rel="noopener">¿Es urgente? Escribinos por ${WA ? 'WhatsApp' : 'Instagram'}</a>.`;
+        submit.disabled = false;
+        return;
+      }
+    } catch (err) { /* sin servidor: sigue abajo */ }
+
+    // 2) sin servidor
+    if (WA) {
+      const url = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
       if (!openTab(url)) location.href = url;
       status.innerHTML = `<strong>¡Gracias, ${first}!</strong> Abrimos WhatsApp con tu mensaje listo: solo falta tocar Enviar.`;
       submit.disabled = false;
@@ -76,12 +166,12 @@ export function initContactForm() {
     // sin WhatsApp: copiar el mensaje y abrir el chat de Instagram del club
     let copied = false;
     try { await navigator.clipboard.writeText(text); copied = true; } catch (err) { /* sin permiso: queda el cuadro para copiar a mano */ }
-    const opened = openTab(IG_DM);
+    const opened = openTab(DM);
     copyBox.hidden = false;
     $('textarea', copyBox).value = text;
     status.innerHTML = copied
-      ? `<strong>¡Listo, ${first}!</strong> Copiamos tu mensaje${opened ? ' y abrimos el chat de Instagram del club' : ''}: pegalo y tocá Enviar.${opened ? '' : ` <a href="${IG_DM}" target="_blank" rel="noopener">Abrir el chat de Instagram</a>.`}`
-      : `<strong>Ya casi, ${first}.</strong> Copiá el mensaje de abajo y pegalo en el chat de Instagram del club.${opened ? '' : ` <a href="${IG_DM}" target="_blank" rel="noopener">Abrir el chat</a>.`}`;
+      ? `<strong>¡Listo, ${first}!</strong> Copiamos tu mensaje${opened ? ' y abrimos el chat de Instagram del club' : ''}: pegalo y tocá Enviar.${opened ? '' : ` <a href="${DM}" target="_blank" rel="noopener">Abrir el chat de Instagram</a>.`}`
+      : `<strong>Ya casi, ${first}.</strong> Copiá el mensaje de abajo y pegalo en el chat de Instagram del club.${opened ? '' : ` <a href="${DM}" target="_blank" rel="noopener">Abrir el chat</a>.`}`;
     submit.disabled = false;
   });
 
@@ -90,6 +180,55 @@ export function initContactForm() {
     try { await navigator.clipboard.writeText(ta.value); status.innerHTML = '<strong>Mensaje copiado.</strong> Pegalo en el chat de Instagram del club.'; }
     catch (err) { ta.select(); status.textContent = 'Seleccionamos el mensaje: copialo con Ctrl+C (o mantené apretado en el celular).'; }
   });
+}
+
+/* ---------- Métricas sin cookies (las ve el panel en Resumen) ---------- */
+export function track(t, d = '') {
+  if (import.meta.env.DEV) return; // npm run dev:site no tiene servidor
+  const body = JSON.stringify({ t, p: location.pathname, r: document.referrer, d });
+  try {
+    if (navigator.sendBeacon) navigator.sendBeacon('/api/e', new Blob([body], { type: 'text/plain' }));
+    else fetch('/api/e', { method: 'POST', body, keepalive: true }).catch(() => {});
+  } catch (e) { /* sin servidor: no pasa nada */ }
+}
+
+export function initTracking() {
+  track('pageview');
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    if (/wa\.me|wa\.link|whatsapp\.com/.test(a.href) && !/wa\.me\/\?text=/.test(a.href)) track('whatsapp_click');
+    else if (/google\.[^/]+\/maps|maps\.google|maps\.app\.goo\.gl/.test(a.href)) track('mapa_click');
+    else if (a.protocol === 'tel:') track('telefono_click');
+    else if (/instagram\.com|ig\.me|facebook\.com|youtube\.com|tiktok\.com|x\.com\//.test(a.href)) track('red_social_click');
+  });
+}
+
+/* ---------- Aviso del panel (SEO y avisos): se puede cerrar y no vuelve en la visita ---------- */
+export function initNotice() {
+  const n = $('[data-notice]');
+  if (!n) return;
+  const key = `tala-notice:${n.textContent.trim().slice(0, 60)}`;
+  try { if (sessionStorage.getItem(key)) { n.remove(); return; } } catch (e) { /* modo privado */ }
+  $('[data-notice-close]', n).addEventListener('click', () => {
+    n.classList.add('is-gone');
+    setTimeout(() => n.remove(), 400);
+    try { sessionStorage.setItem(key, '1'); } catch (e) { /* modo privado */ }
+  });
+}
+
+/* ---------- Nota: copiar enlace ---------- */
+export function initShare() {
+  $$('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
+    const ok = btn.parentElement.querySelector('.share__ok');
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      if (ok) ok.textContent = 'Enlace copiado';
+    } catch (e) {
+      if (ok) ok.textContent = 'No se pudo copiar';
+    }
+    setTimeout(() => { if (ok) ok.textContent = ''; }, 2400);
+  }));
 }
 
 /* ---------- Visor de fotos ---------- */

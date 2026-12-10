@@ -10,6 +10,8 @@ const SRC = path.resolve('fotos');
 const OUT = path.resolve('public/img');
 const PUB = path.resolve('public');
 const WIDTHS = [480, 800, 1200, 1600, 2000];
+// Fotos que van a pantalla completa en la portada: también en 2400 px para pantallas grandes.
+const BIG = new Set(['copa-noche-2', 'hockey-festejo-3', 'copa-plantel']);
 
 await mkdir(OUT, { recursive: true });
 const manifest = {};
@@ -21,7 +23,7 @@ for (const file of files.sort()) {
   const meta = await sharp(input).rotate().metadata();
   const width = meta.autoOrient?.width ?? meta.width;
   const height = meta.autoOrient?.height ?? meta.height;
-  const widths = WIDTHS.filter((w) => w <= width);
+  const widths = (BIG.has(name) ? [...WIDTHS, 2400] : WIDTHS).filter((w) => w <= width);
   if (!widths.length || widths[widths.length - 1] < width && width < 2000) widths.push(width);
   manifest[name] = { width, height, widths: [...new Set(widths)] };
   for (const w of manifest[name].widths) {

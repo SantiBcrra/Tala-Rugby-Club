@@ -2,6 +2,10 @@ import { defineConfig } from 'vite';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { SITE, ROUTE, ROUTE_TALITA, MAPS, MAP_EMBED, IG_DM, MOTIVOS } from './content/site.mjs';
+import { posts } from './content/posts.mjs';
+import { cardHtml, chipsHtml } from './content/blog-render.mjs';
+import { faqs, FAQ_GROUPS } from './content/faqs.mjs';
+import { faqTabsHtml, faqListHtml, faqLdHtml } from './content/faq-render.mjs';
 
 const root = path.resolve('.');
 const read = (f) => readFileSync(path.join(root, f), 'utf8');
@@ -25,8 +29,18 @@ function picture(html) {
   });
 }
 
+/* Respaldo del build para el blog (sin servidor): tarjetas con las fotos de content/posts.mjs.
+   Con el servidor, server/site.js reemplaza estos bloques por las notas de la base de datos. */
+function coverOf(name) {
+  const m = JSON.parse(read('public/img/manifest.json'))[name];
+  if (!m) return null;
+  const w = m.widths.filter((x) => x <= 1200).at(-1) || m.widths[0];
+  return { src: `/img/${name}-${w}.webp`, srcset: m.widths.map((x) => `/img/${name}-${x}.webp ${x}w`).join(', '), width: m.width, height: m.height };
+}
+const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+
 const address = `${SITE.street}, ${SITE.hood}, ${SITE.city}`;
-const sponsorsHtml = () => SPONSORS.map((s) => `<li><img src="/sponsors/${s.key}.webp" width="${s.w}" height="${s.h}" alt="${esc(s.name)}" loading="lazy" decoding="async"></li><li aria-hidden="true" class="sep"></li>`).join('');
+const sponsorsHtml = () => SPONSORS.map((s) => `<li><img src="/sponsors/${s.key}.webp" width="${s.w}" height="${s.h}" alt="${esc(s.name)}" loading="lazy" decoding="async"></li>`).join('');
 
 function sitePartials() {
   return {
@@ -41,6 +55,12 @@ function sitePartials() {
           .replace(/<!--@footer-->/g, () => read('partials/footer.html'))
           .replace(/<!--@motivos-->/g, () => Object.entries(MOTIVOS).map(([k, label]) => `<option value="${k}">${esc(label)}</option>`).join(''))
           .replace(/<!--@sponsors-->/g, sponsorsHtml)
+          .replace(/<!--@posts:all-->/g, () => sorted.map((p, i) => cardHtml(p, coverOf(p.cover), { featured: i === 0 })).join(''))
+          .replace(/<!--@posts:latest:(\d+)-->/g, (_, n) => sorted.slice(0, Number(n)).map((p) => cardHtml(p, coverOf(p.cover))).join(''))
+          .replace(/<!--@posts:chips-->/g, () => chipsHtml(sorted))
+          .replace(/<!--@faqs:tabs-->/g, () => faqTabsHtml(FAQ_GROUPS, faqs))
+          .replace(/<!--@faqs:list(?::(\d+))?-->/g, (_, n) => faqListHtml(FAQ_GROUPS, n ? faqs.slice(0, Number(n)) : faqs))
+          .replace(/<!--@faqs:ld-->/g, () => faqLdHtml(faqs))
           .replace(/\{\{ROUTE\}\}/g, esc(ROUTE))
           .replace(/\{\{ROUTE_TALITA\}\}/g, esc(ROUTE_TALITA))
           .replace(/\{\{MAPS\}\}/g, esc(MAPS))
@@ -48,6 +68,7 @@ function sitePartials() {
           .replace(/\{\{IG\}\}/g, SITE.instagram)
           .replace(/\{\{IG_USER\}\}/g, SITE.instagramUser)
           .replace(/\{\{IG_DM\}\}/g, IG_DM)
+          .replace(/\{\{WA\}\}/g, SITE.whatsapp)
           .replace(/\{\{YT\}\}/g, SITE.youtube)
           .replace(/\{\{TEL_CENTRAL\}\}/g, SITE.sedes.central.phone)
           .replace(/\{\{TEL_CENTRAL_TXT\}\}/g, SITE.sedes.central.phoneDisplay)

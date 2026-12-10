@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<!--@head-->
+<title>Blog · Noticias de Tala Rugby Club</title>
+<meta name="description" content="Noticias, títulos e historias de Tala Rugby Club: rugby, hockey, infantiles y la vida del club en Villa Warcalde.">
+<link rel="canonical" href="{{SITE}}/blog.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blog · Tala Rugby Club">
+<meta property="og:description" content="Noticias e historias de la pasión blanquinegra.">
+<meta property="og:url" content="{{SITE}}/blog.html">
+<meta property="og:image" content="{{SITE}}/og.jpg">
+</head>
+<body data-page="blog">
+<!--@header:blog-->
+<main id="main">
+  <header class="phero phero--short t-ink">
+    <div class="phero__bg" data-phero-bg><img data-pic="hockey-festejo-2" alt="" sizes="100vw" loading="eager" fetchpriority="high" style="object-position: 50% 35%"></div>
+    <div class="wrap phero__in">
+      <nav class="crumbs" aria-label="Ruta" data-fade><a href="/">Inicio</a><span aria-hidden="true">/</span><span>Blog</span></nav>
+      <h1 class="phero__title" data-chars>Blog</h1>
+      <p class="phero__lead" data-fade>Noticias, títulos e historias de la familia blanquinegra.</p>
+    </div>
+    <div class="hoops hoops--edge" aria-hidden="true"></div>
+  </header>
+
+  <section class="blog t-hueso" aria-label="Notas">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filtrar notas por tema">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">Todas</button>
+        <!--srv:post-chips--><!--@posts:chips--><!--/srv:post-chips-->
+        <p class="filters__status" data-filter-status role="status" aria-live="polite"></p>
+      </div>
+      <div class="post-grid" data-blog-grid><!--srv:posts--><!--@posts:all--><!--/srv:posts--></div>
+    </div>
+  </section>
+</main>
+<!--@footer-->
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -19,11 +19,19 @@
   <!-- Portada: el video aéreo de las canchas entra «a rayas», como la camiseta -->
   <section class="hero t-ink" data-hero aria-labelledby="hero-t">
     <div class="hero__media" data-hero-img>
-      <img data-pic="aereo" alt="" sizes="100vw" loading="eager" fetchpriority="high">
-      <video data-hero-video muted loop playsinline autoplay preload="auto" poster="/img/aereo-1920.webp" aria-hidden="true" tabindex="-1">
-        <source src="/video/tala-540.mp4" type="video/mp4" media="(max-width: 760px)">
-        <source src="/video/tala-1080.mp4" type="video/mp4">
-      </video>
+      <!-- Presentación: 3 fotos y el video aéreo. Las fotos se cambian desde el panel (Imágenes → Portada). -->
+      <div class="hero__slides" data-slides>
+        <figure class="hero__slide is-on" data-slide data-hold="5.5"><img data-pic="copa-noche-2" data-slot="slide1" alt="" sizes="100vw" loading="eager" fetchpriority="high"></figure>
+        <figure class="hero__slide" data-slide data-hold="5.5"><img data-pic="hockey-festejo-3" data-slot="slide2" alt="" sizes="100vw" loading="eager"></figure>
+        <figure class="hero__slide" data-slide data-hold="5.5"><img data-pic="copa-plantel" data-slot="slide3" alt="" sizes="100vw" loading="eager"></figure>
+        <figure class="hero__slide hero__slide--video" data-slide data-hold="14">
+          <video data-hero-video muted playsinline preload="none" poster="/img/aereo-1920.webp" aria-hidden="true" tabindex="-1">
+            <source src="/video/tala-540.mp4" type="video/mp4" media="(max-width: 760px)">
+            <source src="/video/tala-1080.mp4" type="video/mp4">
+          </video>
+        </figure>
+      </div>
+      <div class="hero__wipe" aria-hidden="true" data-wipe><span class="hero__wipe-oro"></span><span class="hero__wipe-blanco"></span></div>
       <div class="hero__bands" aria-hidden="true" data-hero-bands><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     </div>
     <div class="hero__shade" aria-hidden="true"></div>
@@ -51,7 +59,13 @@
         <span class="hero__event-txt">Campeón del Nacional de Clubes <em>· Torneo del Interior A y Torneo de Córdoba</em></span>
         <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
       </a>
-      <button type="button" class="hero__play" data-hero-toggle aria-pressed="false" aria-label="Pausar el video de fondo"><svg data-ico="pause" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause"/></svg><svg data-ico="play" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+      <div class="hero__dots" role="group" aria-label="Fotos de la portada" data-dots>
+        <button type="button" aria-label="Foto 1 de 4" aria-current="true"><i></i></button>
+        <button type="button" aria-label="Foto 2 de 4"><i></i></button>
+        <button type="button" aria-label="Foto 3 de 4"><i></i></button>
+        <button type="button" aria-label="Video del club"><i></i></button>
+      </div>
+      <button type="button" class="hero__play" data-hero-toggle aria-pressed="false" aria-label="Pausar la presentación"><svg data-ico="pause" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause"/></svg><svg data-ico="play" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
     </div>
   </section>
 
@@ -86,12 +100,12 @@
       <header class="tss__head wrap">
         <div>
           <p class="eyebrow eyebrow--light">Deportes</p>
-          <h2 class="h2 tss__h" id="tss-t">Una sola camiseta, blanca y negra</h2>
+          <h2 class="h2 tss__h" id="tss-t">Nuestros deportes</h2>
         </div>
       </header>
       <div class="tss__deck wrap" data-stagger>
         <article class="tss__card" style="--accent: #f2c935">
-          <img data-pic="rugby-hombros" alt="" sizes="(min-width: 900px) 50vw, 100vw" style="object-position: 50% 0%">
+          <img data-pic="rugby-hombros" data-slot="rugby" alt="" sizes="(min-width: 900px) 50vw, 100vw" style="object-position: 50% 0%">
           <div class="tss__body">
             <div class="tss__top"><span class="tss__num">01</span><span class="tss__kick">Plantel superior</span></div>
             <div class="tss__bottom">
@@ -105,7 +119,7 @@
           </div>
         </article>
         <article class="tss__card" style="--accent: #ffffff">
-          <img data-pic="hockey-1" alt="" sizes="(min-width: 900px) 50vw, 100vw" style="object-position: 50% 20%">
+          <img data-pic="hockey-1" data-slot="hockey" alt="" sizes="(min-width: 900px) 50vw, 100vw" style="object-position: 50% 20%">
           <div class="tss__body">
             <div class="tss__top"><span class="tss__num">02</span><span class="tss__kick">Hockey sobre césped</span></div>
             <div class="tss__bottom">
@@ -119,7 +133,7 @@
           </div>
         </article>
         <article class="tss__card" style="--accent: #f2c935">
-          <img data-pic="hockey-ronda" alt="" sizes="(min-width: 900px) 50vw, 100vw" style="object-position: 50% 25%">
+          <img data-pic="infantiles" data-slot="infantiles" alt="" sizes="(min-width: 900px) 50vw, 100vw" style="object-position: 50% 30%">
           <div class="tss__body">
             <div class="tss__top"><span class="tss__num">03</span><span class="tss__kick">Formación</span></div>
             <div class="tss__bottom">
@@ -133,7 +147,7 @@
           </div>
         </article>
         <article class="tss__card" style="--accent: #ffffff">
-          <img data-pic="aereo" alt="" sizes="(min-width: 900px) 50vw, 100vw">
+          <img data-pic="aereo" data-slot="sedesHome" alt="" sizes="(min-width: 900px) 50vw, 100vw">
           <div class="tss__body">
             <div class="tss__top"><span class="tss__num">04</span><span class="tss__kick">Villa Warcalde</span></div>
             <div class="tss__bottom">
@@ -244,9 +258,24 @@
     </div>
   </section>
 
+  <!-- Últimas notas del blog (con el servidor: las publicadas en el panel) -->
+  <section class="news t-hueso" aria-labelledby="news-t">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow" data-fade>Blog</p><h2 class="h2" id="news-t" data-lines>Noticias del Tala</h2></div>
+        <a class="link-arrow" href="/blog.html">Todas las notas <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="post-grid" data-stagger><!--srv:posts-latest--><!--@posts:latest:3--><!--/srv:posts-latest--></div>
+    </div>
+  </section>
+
+  <!-- TRC Play (YouTube) e Instagram: aparecen cuando se conectan en el panel (Redes sociales) -->
+  <!--srv:youtube-->
+  <!--srv:instagram-->
+
   <!-- Llamado final -->
   <section class="cta t-ink" aria-labelledby="cta-t">
-    <div class="cta__bg" data-cta-bg><img data-pic="copa-plantel" alt="" sizes="100vw" style="object-position: 50% 25%"></div>
+    <div class="cta__bg" data-cta-bg><img data-pic="copa-noche" data-slot="cta" alt="" sizes="100vw" style="object-position: 50% 30%"></div>
     <div class="wrap cta__in">
       <h2 class="cta__title" id="cta-t" data-lines>Vení al <span>Tala</span></h2>
       <p class="lead" data-fade>Rugby o hockey, para tu hijo, tu hija o para vos: contanos la edad y qué te gustaría jugar, y te decimos qué día venir.</p>

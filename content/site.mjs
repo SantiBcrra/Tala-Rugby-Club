@@ -20,7 +20,7 @@ export const SITE = {
   youtube: 'https://www.youtube.com/channel/UCLXbVNj-mPpLwxYiT1jcJKA',
   // WhatsApp de Secretaría con código de país, sin + ni espacios (ej. 5493511234567).
   // Mientras esté vacío, el formulario copia el mensaje y abre el chat de Instagram del club.
-  whatsapp: '',
+  whatsapp: '5493518859000', // 351 885-9000
   mapsQuery: 'Tala Rugby Club, Av. Eguía Zanón 9383, Villa Warcalde, Córdoba',
   mapsTalita: 'Talita, Tala Rugby Club, Av. Los Álamos, Villa Warcalde, Córdoba',
 };

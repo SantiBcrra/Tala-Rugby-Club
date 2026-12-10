@@ -1,0 +1,17 @@
+[
+  {"base": "copa-noche", "category": "rugby", "caption": "", "alt": ""},
+  {"base": "hockey-festejo", "category": "hockey", "caption": "", "alt": ""},
+  {"base": "rugby-hombros", "category": "rugby", "caption": "", "alt": ""},
+  {"base": "hockey-equipo", "category": "hockey", "caption": "", "alt": ""},
+  {"base": "copa-plantel", "category": "rugby", "caption": "", "alt": ""},
+  {"base": "festejo-tribuna", "category": "club", "caption": "", "alt": ""},
+  {"base": "hockey-abrazo", "category": "hockey", "caption": "", "alt": ""},
+  {"base": "rugby-retrato", "category": "rugby", "caption": "", "alt": ""},
+  {"base": "hockey-festejo-2", "category": "hockey", "caption": "", "alt": ""},
+  {"base": "copa-noche-2", "category": "rugby", "caption": "", "alt": ""},
+  {"base": "rugby-equipo", "category": "rugby", "caption": "", "alt": ""},
+  {"base": "hockey-festejo-3", "category": "hockey", "caption": "", "alt": ""},
+  {"base": "hinchada", "category": "club", "caption": "", "alt": ""},
+  {"base": "hockey-ronda", "category": "hockey", "caption": "", "alt": ""},
+  {"base": "copa-plantel-2", "category": "rugby", "caption": "", "alt": ""}
+]

@@ -4,15 +4,16 @@ import './style.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
+import { Flip } from 'gsap/Flip';
 import Lenis from 'lenis';
 import { initTransitions } from './fx/transitions.js';
-import { initContactForm, initLightbox, initSubnav, initTimeline } from './fx/pages.js';
+import { initFaq, initBlogFilter, initContactForm, initShare, initLightbox, initSubnav, initTimeline, initTracking, initNotice } from './fx/pages.js';
 import { initMarquee } from './fx/marquee.js';
 import { initMagnetic } from './fx/pointer.js';
 import { initTrail } from './fx/trail.js';
-import { initHeroVideo } from './fx/video.js';
+import { initHeroSlides } from './fx/hero.js';
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
 
 const html = document.documentElement;
 html.classList.add('motion-ready');
@@ -107,17 +108,22 @@ menu.addEventListener('keydown', (e) => {
 });
 
 /* ---------- Componentes (funcionan también sin animaciones) ---------- */
+initTracking();
+initNotice();
+initFaq();
+initBlogFilter({ reduce });
 initContactForm();
+initShare();
 initLightbox({ lenis, reduce });
 initSubnav();
-initHeroVideo({ reduce });
+initHeroSlides({ reduce, entered });
 
 /* ---------- Animaciones ---------- */
 function initMotion() {
   const mm = gsap.matchMedia();
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    /* Portada: el video entra a rayas (como la camiseta), suben las palabras y aparece el escudo */
+    /* Portada: la presentación entra a rayas (como la camiseta), suben las palabras y aparece el escudo */
     const hero = $('[data-hero]');
     if (hero) {
       const bands = $$('[data-hero-bands] span', hero);
@@ -232,6 +238,11 @@ function initMotion() {
     /* Escudos que flotan */
     gsap.to('[data-float]', { y: -10, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
+    /* Nota: párrafos que aparecen */
+    ScrollTrigger.batch('[data-prose] > *', {
+      start: 'top 92%', once: true,
+      onEnter: (els) => gsap.fromTo(els, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .9, stagger: .07, ease: 'expo.out' }),
+    });
 
     /* Footer: "Tala 1944" sube letra por letra y la pelota entra de costado */
     $$('[data-footer-word] > span').forEach((s) => {
